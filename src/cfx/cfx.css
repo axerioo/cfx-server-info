@@ -1,0 +1,67 @@
+:root {
+  --g-l1: rgba(255, 255, 255, 0.1);
+  --g-l2: rgba(255, 255, 255, 0.06);
+  --g-l3: rgba(255, 255, 255, 0.18);
+  --g-l3-strong: rgba(255, 255, 255, 0.26);
+
+  --g-surface: var(--g-l1);
+  --g-surface-strong: var(--g-l1);
+  --g-chip: var(--g-l2);
+  --g-chip-hover: var(--g-l3);
+  --g-inset: var(--g-l2);
+  --g-field: var(--g-l2);
+  --g-solid: var(--g-l3);
+  --g-solid-hover: var(--g-l3-strong);
+
+  --g-border: rgba(255, 255, 255, 0.18);
+  --g-border-strong: rgba(255, 255, 255, 0.32);
+
+  --g-text-1: rgba(255, 255, 255, 0.96);
+  --g-text-2: rgba(255, 255, 255, 0.72);
+  --g-text-3: rgba(255, 255, 255, 0.52);
+
+  --g-accent: #8ec2ff;
+  --g-accent-bg: rgba(142, 194, 255, 0.22);
+  --g-success: #8fe0b4;
+  --g-warning: #ffd479;
+  --g-warning-bg: rgba(255, 212, 121, 0.18);
+  --g-error: #ff9089;
+  --g-error-bg: rgba(255, 140, 134, 0.18);
+
+  --ping-good: #8fe0b4;
+  --ping-ok: #f2e27a;
+  --ping-warn: #ffb36b;
+  --ping-bad: #ff9089;
+
+  --g-blur: 16px;
+  --g-radius: 12px;
+  --g-radius-lg: 18px;
+  --g-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  color: var(--g-text-1);
+  font-size: 15px;
+  line-height: 1.45;
+  background: #101318;
+}
+
+body :focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.glass,
+.glass-strong {
+  background: var(--g-l1);
+  border: 1px solid var(--g-border);
+  border-radius: var(--g-radius-lg);
+  box-shadow: var(--g-shadow);
+  backdrop-filter: blur(var(--g-blur));
+}
