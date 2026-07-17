@@ -19,7 +19,7 @@
   {:else}
     <p class="count">{filtered.length} of {resources.length} resources</p>
     <div class="grid">
-      {#each filtered as resource (resource)}
+      {#each filtered as resource}
         <button class="resource" title="Copy name" onclick={() => copyText(resource, 'Resource name')}>
           {resource}
         </button>

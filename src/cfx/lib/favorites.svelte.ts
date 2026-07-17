@@ -17,6 +17,21 @@ const isValidEntry = (entry: unknown): entry is FavoriteServer =>
   typeof (entry as FavoriteServer).id === 'string' &&
   typeof (entry as FavoriteServer).name === 'string'
 
+const normalizeEntries = (entries: FavoriteServer[]): FavoriteServer[] => {
+  const unique = new Map<string, FavoriteServer>()
+  for (const entry of entries) {
+    const id = entry.id.trim().toLowerCase()
+    if (!/^[a-z0-9]{3,12}$/.test(id) || unique.has(id)) continue
+    unique.set(id, {
+      id,
+      name: entry.name.trim() || id,
+      note: typeof entry.note === 'string' ? entry.note : '',
+      addedAt: typeof entry.addedAt === 'number' ? entry.addedAt : Date.now(),
+    })
+  }
+  return [...unique.values()]
+}
+
 // One-time migration from the old site's `ids` string ("null;id1;id2")
 const migrateLegacy = (): FavoriteServer[] => {
   let legacy: string | null = null
@@ -39,14 +54,15 @@ const migrateLegacy = (): FavoriteServer[] => {
 
 const initial = (): FavoriteServer[] => {
   const stored = loadJson<unknown[]>(localStorage, STORAGE_KEY, [])
-  const valid = Array.isArray(stored) ? stored.filter(isValidEntry) : []
+  const valid = Array.isArray(stored) ? normalizeEntries(stored.filter(isValidEntry)) : []
 
   const legacy = migrateLegacy()
   const merged = [...valid]
   for (const entry of legacy) {
     if (!merged.some((existing) => existing.id === entry.id)) merged.push(entry)
   }
-  if (legacy.length > 0) saveJson(localStorage, STORAGE_KEY, merged)
+  const storedNeedsNormalization = JSON.stringify(valid) !== JSON.stringify(stored)
+  if (legacy.length > 0 || storedNeedsNormalization) saveJson(localStorage, STORAGE_KEY, merged)
   return merged
 }
 
@@ -59,8 +75,9 @@ const persist = (): void => {
 export const isFavorite = (id: string): boolean => favorites.some((entry) => entry.id === id)
 
 export const addFavorite = (id: string, name: string, note = ''): boolean => {
-  if (isFavorite(id)) return false
-  favorites.push({ id, name: name || id, note, addedAt: Date.now() })
+  const normalizedId = id.toLowerCase()
+  if (isFavorite(normalizedId)) return false
+  favorites.push({ id: normalizedId, name: name || normalizedId, note, addedAt: Date.now() })
   persist()
   return true
 }
@@ -100,13 +117,14 @@ export const importFavorites = (json: string): { added: number; skipped: number 
   let added = 0
   let skipped = 0
   for (const entry of entries) {
-    if (isFavorite(entry.id)) {
+    const id = entry.id.toLowerCase()
+    if (isFavorite(id)) {
       skipped++
       continue
     }
     favorites.push({
-      id: entry.id.toLowerCase(),
-      name: String(entry.name).slice(0, 200) || entry.id,
+      id,
+      name: String(entry.name).slice(0, 200) || id,
       note: typeof entry.note === 'string' ? entry.note.slice(0, 500) : '',
       addedAt: typeof entry.addedAt === 'number' ? entry.addedAt : Date.now(),
     })

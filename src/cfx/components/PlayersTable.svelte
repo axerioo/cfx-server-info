@@ -109,7 +109,7 @@
         </tr>
       </thead>
       <tbody>
-        {#each filtered as player (player.id)}
+        {#each filtered as player}
           {@const identifiers = parseIdentifiers(player.identifiers)}
           {@const links = linkable(identifiers)}
           {@const isExpanded = expanded.has(player.id)}
@@ -119,7 +119,7 @@
             {#if anyIdentifiers}
               <td class="col-platforms">
                 {#if links.length > 0}
-                  {#each links as identifier (identifier.raw)}
+                  {#each links as identifier}
                     <a
                       class="platform"
                       href={identifier.link}
@@ -157,7 +157,7 @@
               <td colspan="5">
                 <div class="details">
                   <div class="identifiers">
-                    {#each identifiers as identifier (identifier.raw)}
+                    {#each identifiers as identifier}
                       {@const hidden = settings.hideSensitive && !revealed.has(player.id)}
                       <div class="identifier">
                         <span class="id-label">

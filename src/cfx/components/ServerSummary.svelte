@@ -102,7 +102,7 @@
 
       {#if tags.length > 0}
         <div class="tags">
-          {#each tags as tag (tag)}
+          {#each tags as tag}
             <span class="tag">{tag}</span>
           {/each}
         </div>
@@ -114,7 +114,7 @@
           {#if isPrivate && endpoints.every((endpoint) => endpoint.includes('private-placeholder'))}
             <span class="endpoint-hidden">ENDPOINT HIDDEN</span>
           {:else}
-            {#each endpoints as endpoint (endpoint)}
+            {#each endpoints as endpoint}
               <button class="endpoint" title="Copy endpoint" onclick={() => copyText(endpoint, 'Endpoint')}>
                 {endpoint}
                 <Icon name="copy" size={12} />
